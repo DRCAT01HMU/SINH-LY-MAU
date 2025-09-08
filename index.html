@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infographic: Khám Phá Dòng Sông Sự Sống - Sinh Lý Máu (Phiên bản tĩnh)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .stat-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #003f5c, #bc5090);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .section-title {
+            border-left: 5px solid #ff6361;
+            padding-left: 1rem;
+        }
+        .cascade-box {
+            border: 2px solid;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            font-weight: 600;
+            min-width: 120px;
+        }
+        .cascade-arrow {
+            font-size: 2rem;
+            color: #58508d;
+            margin: 0 0.5rem;
+        }
+        /* Animation Styles */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Accordion Styles */
+        details > summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 1rem;
+            background: linear-gradient(to right, #58508d, #bc5090);
+            color: white;
+            font-weight: bold;
+            border-radius: 9999px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        details > summary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 10px rgba(0,0,0,0.15);
+        }
+        details > summary::after {
+            content: ' ▼';
+            font-size: 0.8em;
+            margin-left: 0.5rem;
+        }
+        details[open] > summary::after {
+            content: ' ▲';
+        }
+        details .content {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin-top: -1.5rem;
+            padding-top: 2.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8">
+
+        <header class="text-center mb-16 reveal">
+            <h1 class="text-5xl md:text-6xl font-black text-[#003f5c] mb-4">Dòng Sông Sự Sống</h1>
+            <p class="text-xl text-[#58508d] max-w-3xl mx-auto">Hành trình khám phá những bí ẩn bên trong mỗi giọt máu - cỗ máy sinh học phức tạp và kỳ diệu nhất của cơ thể.</p>
+        </header>
+
+        <section id="composition" class="mb-20 reveal">
+            <h2 class="text-3xl font-bold text-[#003f5c] mb-8 section-title">Thành Phần Cấu Tạo Của Máu</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-8 items-center">
+                <div class="lg:col-span-2 bg-white rounded-lg shadow-xl p-6 stat-card">
+                    <div class="chart-container">
+                        <canvas id="bloodCompositionChart"></canvas>
+                    </div>
+                </div>
+                <div class="lg:col-span-3 space-y-6">
+                    <div class="bg-white rounded-lg shadow-xl p-6 stat-card">
+                        <h3 class="text-2xl font-bold text-[#58508d] mb-3">💧 Huyết Tương (55%)</h3>
+                        <p class="mb-2">Là dung dịch nền của máu, chứa 90% nước và các chất hòa tan:</p>
+                        <ul class="list-disc list-inside space-y-1 text-gray-700">
+                            <li><strong>Protein (7%):</strong> Albumin (tạo áp suất keo), Globulin (kháng thể miễn dịch), Fibrinogen (đông máu).</li>
+                            <li><strong>Chất khác (3%):</strong> Chất dinh dưỡng, hormon, điện giải, khí, chất thải.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-xl p-6 stat-card">
+                        <h3 class="text-2xl font-bold text-[#bc5090] mb-3">🧬 Thành Phần Hữu Hình (45%)</h3>
+                        <p>Các tế bào máu đảm nhiệm các chức năng sống còn:</p>
+                        <ul class="list-disc list-inside space-y-1 text-gray-700">
+                            <li><strong>Hồng cầu (99%):</strong> Vận chuyển oxy.</li>
+                            <li><strong>Bạch cầu & Tiểu cầu (<1%):</strong> Miễn dịch và cầm máu.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="rbc" class="mb-20 reveal">
+            <h2 class="text-3xl font-bold text-[#003f5c] mb-8 section-title">Hồng Cầu: Người Vận Chuyển Oxy</h2>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+                <div class="bg-white rounded-lg shadow-xl p-6 text-center stat-card"><p class="text-5xl font-black gradient-text">5.05</p><p class="text-sm text-gray-500">T/l (Nam)</p></div>
+                <div class="bg-white rounded-lg shadow-xl p-6 text-center stat-card"><p class="text-5xl font-black gradient-text">15.1</p><p class="text-sm text-gray-500">g/dl Hb (Nam)</p></div>
+                <div class="bg-white rounded-lg shadow-xl p-6 text-center stat-card"><p class="text-5xl font-black gradient-text">44%</p><p class="text-sm text-gray-500">Hct (Nam)</p></div>
+                <div class="bg-white rounded-lg shadow-xl p-6 text-center stat-card"><p class="text-5xl font-black gradient-text">120</p><p class="text-sm text-gray-500">Ngày đời sống</p></div>
+            </div>
+             <div class="bg-white rounded-lg shadow-xl p-8 stat-card">
+                <h3 class="text-xl font-bold text-center mb-6 text-[#003f5c]">Vòng Đời Của Một Hồng Cầu</h3>
+                <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0 md:space-x-4">
+                    <div class="text-center"><div class="w-24 h-24 bg-gradient-to-br from-[#003f5c] to-[#58508d] text-white rounded-full flex items-center justify-center text-4xl shadow-lg">🦴</div><p class="font-bold mt-2">Sản xuất</p><p class="text-sm text-gray-600">Tại tủy xương</p></div>
+                    <div class="font-black text-3xl text-[#58508d] hidden md:block">→</div>
+                    <div class="text-center"><div class="w-24 h-24 bg-gradient-to-br from-[#58508d] to-[#bc5090] text-white rounded-full flex items-center justify-center text-4xl shadow-lg">🩸</div><p class="font-bold mt-2">Tuần hoàn</p><p class="text-sm text-gray-600">~120 ngày</p></div>
+                    <div class="font-black text-3xl text-[#bc5090] hidden md:block">→</div>
+                    <div class="text-center"><div class="w-24 h-24 bg-gradient-to-br from-[#bc5090] to-[#ff6361] text-white rounded-full flex items-center justify-center text-4xl shadow-lg">🔬</div><p class="font-bold mt-2">Phá hủy</p><p class="text-sm text-gray-600">Tại gan & lách</p></div>
+                    <div class="font-black text-3xl text-[#ff6361] hidden md:block">→</div>
+                    <div class="text-center"><div class="w-24 h-24 bg-gradient-to-br from-[#ff6361] to-[#ffa600] text-white rounded-full flex items-center justify-center text-4xl shadow-lg">♻️</div><p class="font-bold mt-2">Tái chế</p><p class="text-sm text-gray-600">Sắt, Bilirubin</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="wbc" class="mb-20 reveal">
+            <h2 class="text-3xl font-bold text-[#003f5c] mb-8 section-title">Bạch Cầu: Lực Lượng Phòng Vệ</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+                <div class="bg-white rounded-lg shadow-xl p-6 stat-card">
+                    <h3 class="text-xl font-bold text-center mb-4 text-[#003f5c]">Công Thức Bạch Cầu</h3>
+                    <div class="chart-container"><canvas id="wbcCompositionChart"></canvas></div>
+                </div>
+                <div class="space-y-4">
+                    <div class="bg-white rounded-lg shadow-xl p-4 stat-card"><span class="font-bold text-[#003f5c]">🦠 Trung tính (57%):</span> Đơn vị phản ứng nhanh, thực bào vi khuẩn.</div>
+                    <div class="bg-white rounded-lg shadow-xl p-4 stat-card"><span class="font-bold text-[#58508d]">🛡️ Lympho (35%):</span> "Bộ não" miễn dịch, gồm Lympho B (tạo kháng thể) và Lympho T (điều hòa và tiêu diệt).</div>
+                    <div class="bg-white rounded-lg shadow-xl p-4 stat-card"><span class="font-bold text-[#bc5090]">🧹 Mono (5%):</span> Biệt hóa thành Đại thực bào, dọn dẹp "rác" và trình diện kháng nguyên.</div>
+                    <div class="bg-white rounded-lg shadow-xl p-4 stat-card"><span class="font-bold text-[#ff6361]">🐛 Ưa acid (2%):</span> Chuyên gia diệt ký sinh trùng và điều hòa phản ứng dị ứng.</div>
+                    <div class="bg-white rounded-lg shadow-xl p-4 stat-card"><span class="font-bold text-[#ffa600]">🚨 Ưa base (<1%):</span> Giải phóng Histamin, Heparin trong phản ứng viêm và dị ứng.</div>
+                </div>
+            </div>
+             <div class="text-center mt-8">
+                <details>
+                    <summary>✨ Giải thích sâu hơn về Bạch cầu</summary>
+                    <div class="content text-left">
+                        <p class="mb-4">Hệ thống bạch cầu là một đội quân tinh nhuệ và đa dạng, mỗi loại tế bào đảm nhiệm một vai trò chuyên biệt để bảo vệ cơ thể. Dưới đây là vai trò chi tiết của từng loại:</p>
+                        <h4 class="font-bold text-[#003f5c] mb-2">1. Bạch cầu trung tính (Neutrophils): Lực lượng Phản ứng Nhanh</h4>
+                        <p class="mb-3">Đây là những "người lính bộ binh" đông đảo và năng nổ nhất. Khi có tín hiệu viêm nhiễm do vi khuẩn, chúng là những tế bào đầu tiên xuyên mạch, ồ ạt kéo đến "chiến trường". Chức năng chính của chúng là <strong>thực bào</strong>: nuốt và tiêu diệt vi khuẩn, đặc biệt là vi khuẩn sinh mủ, bằng cách sử dụng các enzym tiêu hóa và các gốc oxy hóa mạnh chứa trong các hạt của chúng. Mủ tại vết thương chính là xác của bạch cầu trung tính, vi khuẩn và các mảnh vụn tế bào.</p>
+                        <h4 class="font-bold text-[#58508d] mb-2">2. Bạch cầu lympho (Lymphocytes): Bộ Chỉ huy Tình báo và Lực lượng Đặc nhiệm</h4>
+                        <p class="mb-3">Lympho bào là "bộ não" của hệ miễn dịch đặc hiệu, có khả năng nhận diện và ghi nhớ kẻ thù một cách chính xác. Chúng bao gồm hai loại chính:<br>
+                        - <strong>Lympho B:</strong> Khi được hoạt hóa, chúng biệt hóa thành các "nhà máy sản xuất vũ khí" gọi là tương bào, chuyên sản xuất các <strong>kháng thể (immunoglobulin)</strong>. Kháng thể sẽ tuần tra trong máu và dịch cơ thể, bám vào và vô hiệu hóa các tác nhân gây bệnh ngoại bào như vi khuẩn, virus tự do.<br>
+                        - <strong>Lympho T:</strong> Đây là lực lượng đặc nhiệm, bao gồm <strong>Lympho T hỗ trợ (CD4+)</strong> có vai trò điều hòa và "ra lệnh" cho toàn bộ hệ miễn dịch, và <strong>Lympho T độc (CD8+)</strong> có khả năng tìm và tiêu diệt trực tiếp các tế bào của chính cơ thể đã bị nhiễm virus hoặc biến thành tế bào ung thư.</p>
+                        <h4 class="font-bold text-[#bc5090] mb-2">3. Bạch cầu mono (Monocytes) / Đại thực bào (Macrophages): Đội Dọn dẹp và Trình báo</h4>
+                        <p class="mb-3">Bạch cầu mono tuần tra trong máu vài ngày rồi di chuyển vào các mô, biệt hóa thành <strong>đại thực bào</strong>. Đại thực bào là những "cỗ máy dọn dẹp" khổng lồ, có khả năng thực bào mạnh mẽ hơn cả bạch cầu trung tính. Chúng dọn dẹp vi khuẩn, tế bào chết, hồng cầu già và các mảnh vỡ khác. Quan trọng hơn, chúng còn đóng vai trò là <strong>tế bào trình diện kháng nguyên (APC)</strong>: sau khi "ăn" kẻ thù, chúng sẽ trưng bày các mảnh của kẻ thù đó ra bề mặt để "báo cáo" cho Lympho T, qua đó khởi động một cuộc tấn công miễn dịch đặc hiệu quy mô lớn.</p>
+                        <h4 class="font-bold text-[#ff6361] mb-2">4. Bạch cầu ưa acid (Eosinophils): Biệt đội Chống Ký sinh trùng</h4>
+                        <p class="mb-3">Loại bạch cầu này chuyên đối phó với những kẻ thù lớn hơn như <strong>ký sinh trùng (giun, sán)</strong>. Chúng không thể nuốt trọn ký sinh trùng, thay vào đó, chúng sẽ bám vào bề mặt và giải phóng các enzym và protein độc hại từ các hạt của mình để tiêu diệt ký sinh trùng từ bên ngoài. Chúng cũng tham gia vào việc điều hòa các phản ứng dị ứng.</p>
+                        <h4 class="font-bold text-[#ffa600] mb-2">5. Bạch cầu ưa base (Basophils) / Dưỡng bào (Mast cells): Lính Gác và Báo động Dị ứng</h4>
+                        <p class="mb-3">Đây là loại hiếm nhất trong máu nhưng lại rất quan trọng trong các <strong>phản ứng dị ứng</strong>. Bề mặt của chúng có gắn các kháng thể IgE. Khi tiếp xúc với dị nguyên (phấn hoa, lông động vật...), chúng sẽ vỡ ra, giải phóng hàng loạt các chất trung gian hóa học mạnh như <strong>Histamin</strong> và <strong>Heparin</strong>. Histamin gây ra các triệu chứng dị ứng (giãn mạch, tăng tính thấm thành mạch, ngứa), trong khi Heparin có tác dụng chống đông máu.</p>
+                    </div>
+                </details>
+            </div>
+        </section>
+        
+        <section id="case-study-static" class="mb-20 reveal">
+            <h2 class="text-3xl font-bold text-[#003f5c] mb-8 section-title">✨ Phân Tích Case Lâm Sàng Mẫu</h2>
+            <div class="bg-white rounded-lg shadow-xl p-8 stat-card">
+                <div class="mb-6">
+                    <h4 class="font-bold text-lg text-center">Dữ liệu Case Lâm sàng:</h4>
+                    <p class="text-center text-gray-700 italic">"Bệnh nhân nam, 30 tuổi, vào viện vì sốt cao 39.5°C, rét run, đau bụng vùng hố chậu phải. Xét nghiệm công thức máu cho thấy: Bạch cầu 15 G/L, trong đó Neutrophil chiếm 80%."</p>
+                </div>
+                <details>
+                    <summary>Xem Phân Tích & Gợi Ý</summary>
+                    <div class="content text-left">
+                        <h4 class="font-bold text-[#003f5c] mb-2">1. Nhận định các dấu hiệu bất thường:</h4>
+                        <ul class="list-disc list-inside space-y-1 mb-4">
+                            <li><strong>Lâm sàng:</strong> Bệnh nhân có hội chứng nhiễm trùng rõ rệt (sốt cao, rét run) và triệu chứng đau khu trú tại hố chậu phải, một vị trí điển hình của viêm ruột thừa.</li>
+                            <li><strong>Xét nghiệm:</strong>
+                                <ul class="list-decimal list-inside ml-6">
+                                    <li><strong>Số lượng bạch cầu (WBC):</strong> 15 G/L. Giá trị này cao hơn mức bình thường (4-11 G/L), cho thấy tình trạng <strong>tăng bạch cầu (Leukocytosis)</strong>.</li>
+                                    <li><strong>Tỷ lệ bạch cầu trung tính (Neutrophil):</strong> 80%. Tỷ lệ này cao hơn mức bình thường (khoảng 50-70%), cho thấy tình trạng <strong>tăng bạch cầu trung tính ưu thế (Neutrophilia)</strong>. Số lượng tuyệt đối của bạch cầu trung tính là $15 \times 0.8 = 12~G/L$, tăng rất cao so với mức bình thường.</li>
+                                </ul>
+                            </li>
+                        </ul>
+                        <h4 class="font-bold text-[#58508d] mb-2">2. Lý luận và Chẩn đoán sơ bộ:</h4>
+                        <p class="mb-3">Sự kết hợp giữa tăng bạch cầu toàn phần và tăng ưu thế bạch cầu trung tính là một phản ứng rất đặc trưng của cơ thể đối với một tình trạng <strong>nhiễm khuẩn cấp tính</strong>, đặc biệt là nhiễm vi khuẩn sinh mủ. Bạch cầu trung tính là lực lượng phản ứng đầu tiên và mạnh mẽ nhất của hệ miễn dịch bẩm sinh chống lại vi khuẩn. Khi có nhiễm trùng, tủy xương sẽ được kích thích để tăng cường sản xuất và giải phóng bạch cầu trung tính vào máu để đến ổ viêm.</p>
+                        <p class="mb-3">Kết hợp với triệu chứng lâm sàng đau hố chậu phải, chẩn đoán sơ bộ có khả năng cao nhất là <strong>Viêm ruột thừa cấp</strong>. Đây là một cấp cứu ngoại khoa cần được chẩn đoán và xử trí sớm.</p>
+                        <h4 class="font-bold text-[#bc5090] mb-2">3. Các xét nghiệm đề nghị tiếp theo:</h4>
+                        <ul class="list-disc list-inside space-y-1">
+                            <li><strong>Xét nghiệm viêm:</strong> CRP (C-reactive protein) máu thường sẽ tăng cao, khẳng định thêm tình trạng viêm cấp.</li>
+                            <li><strong>Chẩn đoán hình ảnh:</strong> Siêu âm bụng là phương tiện nhanh chóng, không xâm lấn và hiệu quả để tìm các dấu hiệu của ruột thừa viêm (ruột thừa to, thâm nhiễm mỡ xung quanh). Trong trường hợp khó, CT scan bụng có thể được chỉ định.</li>
+                            <li><strong>Các xét nghiệm khác:</strong> Tổng phân tích nước tiểu để loại trừ các bệnh lý đường tiết niệu có triệu chứng tương tự.</li>
+                        </ul>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <section id="platelets" class="mb-20 reveal">
+            <h2 class="text-3xl font-bold text-[#003f5c] mb-8 section-title">Tiểu Cầu & Cầm Máu: Đội Sửa Chữa Khẩn Cấp</h2>
+            <div class="bg-white rounded-lg shadow-xl p-8 stat-card">
+                <h3 class="text-xl font-bold text-center mb-6 text-[#003f5c]">Thác Nước Đông Máu: Một Quy Trình Phức Tạp</h3>
+                <p class="text-center text-gray-600 mb-8 max-w-2xl mx-auto">Khi mạch máu tổn thương, một chuỗi phản ứng dây chuyền được kích hoạt để tạo ra mạng lưới Fibrin, bịt kín vết thương. Quá trình này diễn ra qua hai con đường hội tụ.</p>
+                <div class="flex flex-col md:flex-row justify-center items-start md:items-center gap-4">
+                    <div class="flex flex-col items-center space-y-2"><h4 class="font-bold text-[#003f5c]">Con đường Nội sinh</h4><div class="cascade-box border-[#003f5c]">Yếu tố XII</div><div class="cascade-arrow">↓</div><div class="cascade-box border-[#003f5c]">Yếu tố XI</div><div class="cascade-arrow">↓</div><div class="cascade-box border-[#003f5c]">Yếu tố IX</div></div>
+                    <div class="flex flex-col justify-center items-center mt-8 md:mt-32"><div class="cascade-arrow text-4xl">↘</div><div class="cascade-box border-[#bc5090] text-[#bc5090] shadow-lg">Yếu tố X</div><div class="cascade-arrow text-4xl">↙</div></div>
+                    <div class="flex flex-col items-center space-y-2"><h4 class="font-bold text-[#ff6361]">Con đường Ngoại sinh</h4><div class="cascade-box border-[#ff6361]">Yếu tố III (Mô)</div><div class="cascade-arrow">↓</div><div class="cascade-box border-[#ff6361]">Yếu tố VII</div></div>
+                </div>
+                <div class="flex flex-col items-center space-y-2 mt-4">
+                     <div class="cascade-arrow">↓</div><div class="cascade-box border-[#bc5090] text-[#bc5090]">Prothrombin (II) → Thrombin</div>
+                     <div class="cascade-arrow">↓</div><div class="cascade-box border-[#bc5090] text-[#bc5090]">Fibrinogen (I) → Fibrin (Cục máu đông)</div>
+                </div>
+                <div class="text-center mt-8">
+                    <details>
+                        <summary>✨ Giải thích sâu hơn về Đông máu</summary>
+                        <div class="content text-left">
+                            <p class="mb-4">Quá trình đông máu là một "thác nước" sinh hóa phức tạp, trong đó một yếu tố được hoạt hóa sẽ hoạt hóa yếu tố tiếp theo, khuếch đại tín hiệu và dẫn đến kết quả cuối cùng là hình thành cục máu đông vững chắc. Quá trình này diễn ra qua hai con đường chính và hội tụ tại một điểm chung.</p>
+                            <h4 class="font-bold text-[#003f5c] mb-2">1. Con đường Nội sinh (Intrinsic Pathway)</h4>
+                            <p class="mb-3">Con đường này được gọi là "nội sinh" vì tất cả các yếu tố cần thiết đều đã có sẵn trong máu. Nó được khởi động khi máu tiếp xúc với một bề mặt không phải là nội mạc lành lặn, ví dụ như các sợi collagen của lớp dưới nội mạc bị bộc lộ khi thành mạch tổn thương, hoặc bề mặt thủy tinh của ống nghiệm.
+                            <br><strong>Các bước chính:</strong> Yếu tố XII bị hoạt hóa do tiếp xúc -> Hoạt hóa Yếu tố XI -> Hoạt hóa Yếu tố IX. Yếu tố IX hoạt hóa, cùng với Yếu tố VIII hoạt hóa, ion Ca²⁺ và phospholipid từ tiểu cầu, tạo thành một phức hợp để hoạt hóa Yếu tố X.
+                            <br><strong>Đặc điểm:</strong> Diễn ra tương đối chậm hơn so với con đường ngoại sinh.</p>
+                            <h4 class="font-bold text-[#ff6361] mb-2">2. Con đường Ngoại sinh (Extrinsic Pathway)</h4>
+                            <p class="mb-3">Con đường này được gọi là "ngoại sinh" vì nó cần một yếu tố từ bên ngoài mạch máu, đó là yếu tố mô. Nó được khởi động khi có tổn thương mô, làm giải phóng <strong>Yếu tố III (Thromboplastin mô)</strong>.
+                            <br><strong>Các bước chính:</strong> Yếu tố III kết hợp với Yếu tố VII và ion Ca²⁺ để tạo thành một phức hợp hoạt hóa trực tiếp Yếu tố X.
+                            <br><strong>Đặc điểm:</strong> Diễn ra rất nhanh, có tính "bùng nổ", đặc biệt hiệu quả trong các chấn thương lớn.</p>
+                            <h4 class="font-bold text-[#bc5090] mb-2">3. Con đường chung và Vai trò của các Yếu tố chính</h4>
+                            <p class="mb-3">Cả hai con đường nội sinh và ngoại sinh đều hội tụ tại việc <strong>hoạt hóa Yếu tố X</strong>. Yếu tố X hoạt hóa là điểm khởi đầu của con đường chung.
+                            <br><strong>- Phức hệ Prothrombinase:</strong> Yếu tố X hoạt hóa, cùng với Yếu tố V hoạt hóa, ion Ca²⁺ và phospholipid, tạo thành một phức hợp enzym gọi là Prothrombinase.
+                            <br><strong>- Vai trò của Thrombin (Yếu tố IIa):</strong> Prothrombinase có một nhiệm vụ duy nhất là chuyển đổi <strong>Prothrombin (Yếu tố II)</strong>, một protein không hoạt động, thành dạng hoạt động là <strong>Thrombin</strong>. Thrombin là enzym trung tâm của quá trình đông máu, có nhiều vai trò:
+                                <ul class="list-disc list-inside ml-6 mt-2">
+                                    <li>Chuyển <strong>Fibrinogen (Yếu tố I)</strong> hòa tan thành các sợi <strong>Fibrin</strong> không hòa tan.</li>
+                                    <li>Hoạt hóa Yếu tố XIII để ổn định mạng lưới Fibrin.</li>
+                                    <li>Khuếch đại phản ứng bằng cách hoạt hóa ngược lại các Yếu tố V, VIII và XI (cơ chế phản hồi dương).</li>
+                                    <li>Hoạt hóa tiểu cầu.</li>
+                                </ul>
+                            <br><strong>- Vai trò của Fibrin:</strong> Các sợi Fibrin ban đầu lỏng lẻo, sau đó được Yếu tố XIII hoạt hóa tạo thành các liên kết chéo, hình thành một mạng lưới 3 chiều vững chắc, bẫy các hồng cầu, bạch cầu và tiểu cầu lại, tạo thành cục máu đông hoàn chỉnh, bịt kín vết thương.</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <section id="blood-types" class="mb-16 reveal">
+            <h2 class="text-3xl font-bold text-[#003f5c] mb-8 section-title">Nhóm Máu: Chữ Ký Sinh Học</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div class="bg-white rounded-lg shadow-xl p-6 stat-card"><h3 class="text-xl font-bold text-center mb-4 text-[#003f5c]">Tỷ lệ nhóm máu ABO tại Việt Nam</h3><div class="chart-container"><canvas id="aboChart"></canvas></div></div>
+                <div class="bg-white rounded-lg shadow-xl p-6 stat-card"><h3 class="text-xl font-bold text-center mb-4 text-[#003f5c]">Tỷ lệ nhóm máu Rh tại Việt Nam</h3><div class="chart-container"><canvas id="rhChart"></canvas></div></div>
+            </div>
+            <div class="bg-white rounded-lg shadow-xl p-6 stat-card">
+                <h3 class="text-xl font-bold text-center mb-4 text-[#003f5c]">Sơ Đồ Tương Hợp Truyền Máu (Hồng Cầu)</h3>
+                <div class="overflow-x-auto"><table class="w-full text-center"><thead><tr class="bg-gray-100"><th class="p-3">Nhận ↓ | Cho →</th><th class="p-3 text-[#003f5c] font-black">O-</th><th class="p-3 text-[#003f5c] font-black">O+</th><th class="p-3 text-[#58508d] font-black">A-</th><th class="p-3 text-[#58508d] font-black">A+</th><th class="p-3 text-[#bc5090] font-black">B-</th><th class="p-3 text-[#bc5090] font-black">B+</th><th class="p-3 text-[#ff6361] font-black">AB-</th><th class="p-3 text-[#ff6361] font-black">AB+</th></tr></thead><tbody><tr class="border-b"><td class="font-bold p-2 text-[#ff6361]">AB+</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr><tr class="border-b"><td class="font-bold p-2 text-[#ff6361]">AB-</td><td>✅</td><td>❌</td><td>✅</td><td>❌</td><td>✅</td><td>❌</td><td>✅</td><td>❌</td></tr><tr class="border-b"><td class="font-bold p-2 text-[#bc5090]">B+</td><td>✅</td><td>✅</td><td>❌</td><td>❌</td><td>✅</td><td>✅</td><td>❌</td><td>❌</td></tr><tr class="border-b"><td class="font-bold p-2 text-[#bc5090]">B-</td><td>✅</td><td>❌</td><td>❌</td><td>❌</td><td>✅</td><td>❌</td><td>❌</td><td>❌</td></tr><tr class="border-b"><td class="font-bold p-2 text-[#58508d]">A+</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td></tr><tr class="border-b"><td class="font-bold p-2 text-[#58508d]">A-</td><td>✅</td><td>❌</td><td>✅</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td></tr><tr class="border-b"><td class="font-bold p-2 text-[#003f5c]">O+</td><td>✅</td><td>✅</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td></tr><tr><td class="font-bold p-2 text-[#003f5c]">O-</td><td>✅</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td></tr></tbody></table></div>
+            </div>
+        </section>
+
+        <footer class="text-center mt-16 py-6 border-t border-gray-300 reveal">
+            <p class="text-gray-600 font-semibold">Dữ liệu được biên soạn bởi TEAMDRCAT dựa trên kiến thức chuẩn Y Hà Nội.</p>
+        </footer>
+    </div>
+
+    <script>
+        const colorPalette = ['#003f5c', '#58508d', '#bc5090', '#ff6361', '#ffa600'];
+
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            return Array.isArray(label) ? label.join(' ') : label;
+        };
+        const commonChartOptions = { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { font: { size: 12 } } }, tooltip: { callbacks: { title: tooltipTitleCallback } } } };
+        new Chart(document.getElementById('bloodCompositionChart').getContext('2d'), { type: 'doughnut', data: { labels: ['Huyết tương', 'Thành phần hữu hình'], datasets: [{ data: [55, 45], backgroundColor: [colorPalette[1], colorPalette[3]], borderColor: '#f8f9fa', borderWidth: 4 }] }, options: { ...commonChartOptions } });
+        new Chart(document.getElementById('wbcCompositionChart').getContext('2d'), { type: 'pie', data: { labels: ['Trung tính', 'Lympho', 'Mono', 'Ưa acid', 'Ưa base'], datasets: [{ data: [57.4, 35, 5.3, 2.3, 0], backgroundColor: colorPalette, borderColor: '#f8f9fa', borderWidth: 4 }] }, options: { ...commonChartOptions } });
+        new Chart(document.getElementById('aboChart').getContext('2d'), { type: 'bar', data: { labels: ['Nhóm O', 'Nhóm B', 'Nhóm A', 'Nhóm AB'], datasets: [{ label: 'Tỷ lệ %', data: [45, 28.3, 21.2, 5.5], backgroundColor: colorPalette, borderRadius: 5 }] }, options: { ...commonChartOptions, plugins: { ...commonChartOptions.plugins, legend: { display: false } }, scales: { y: { beginAtZero: true, grid: { display: false } } } } });
+        new Chart(document.getElementById('rhChart').getContext('2d'), { type: 'pie', data: { labels: ['Rh+ (Dương tính)', 'Rh- (Âm tính)'], datasets: [{ data: [99.92, 0.08], backgroundColor: [colorPalette[0], colorPalette[4]], borderColor: '#f8f9fa', borderWidth: 4 }] }, options: { ...commonChartOptions } });
+
+        // Scroll Animation
+        document.addEventListener('DOMContentLoaded', () => {
+            const revealElements = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            revealElements.forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
